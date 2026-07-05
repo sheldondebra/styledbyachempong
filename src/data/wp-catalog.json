@@ -1,0 +1,124 @@
+[
+  {
+    "wpId": 949,
+    "name": "ACH001",
+    "slug": "ach001",
+    "category": "Ladies",
+    "imageUrls": [
+      "https://styledbyacheampong.com/wp-content/uploads/2024/10/243A7465.jpg"
+    ],
+    "regularPrice": 1000,
+    "salePrice": 1000,
+    "onSale": false,
+    "rating": 0,
+    "reviewCount": 0,
+    "stockQuantity": 10,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "wpId": 947,
+    "name": "She",
+    "slug": "she",
+    "category": "Ladies",
+    "imageUrls": [
+      "https://styledbyacheampong.com/wp-content/uploads/2024/10/FMA-5-scaled.jpg"
+    ],
+    "regularPrice": 800,
+    "salePrice": 800,
+    "onSale": false,
+    "rating": 0,
+    "reviewCount": 0,
+    "stockQuantity": 10,
+    "status": "published",
+    "featured": false
+  },
+  {
+    "wpId": 944,
+    "name": "Scilla",
+    "slug": "scilla",
+    "category": "Ladies",
+    "imageUrls": [
+      "https://styledbyacheampong.com/wp-content/uploads/2024/10/FMA-11-scaled.jpg"
+    ],
+    "regularPrice": 900,
+    "salePrice": 900,
+    "onSale": false,
+    "rating": 0,
+    "reviewCount": 0,
+    "stockQuantity": 10,
+    "status": "published",
+    "featured": false
+  },
+  {
+    "wpId": 933,
+    "name": "Ye`",
+    "slug": "ye",
+    "category": "Ladies",
+    "imageUrls": [
+      "https://styledbyacheampong.com/wp-content/uploads/2024/10/243A7366.jpg",
+      "https://styledbyacheampong.com/wp-content/uploads/2024/10/243A7385.jpg",
+      "https://styledbyacheampong.com/wp-content/uploads/2024/10/243A7375.jpg",
+      "https://styledbyacheampong.com/wp-content/uploads/2024/10/243A7394.jpg"
+    ],
+    "regularPrice": 1100,
+    "salePrice": 1100,
+    "onSale": false,
+    "rating": 0,
+    "reviewCount": 0,
+    "stockQuantity": 10,
+    "status": "published",
+    "featured": false
+  },
+  {
+    "wpId": 609,
+    "name": "Mini Chantilly Exposé",
+    "slug": "mini-chantilly-expose",
+    "category": "Ladies",
+    "imageUrls": [
+      "https://styledbyacheampong.com/wp-content/uploads/2024/02/PHOTO-2024-01-23-10-40-56-3.jpg"
+    ],
+    "regularPrice": 850,
+    "salePrice": 850,
+    "onSale": false,
+    "rating": 0,
+    "reviewCount": 0,
+    "stockQuantity": 10,
+    "status": "published",
+    "featured": false
+  },
+  {
+    "wpId": 607,
+    "name": "Floralkiki",
+    "slug": "floralkiki",
+    "category": "Ladies",
+    "imageUrls": [
+      "https://styledbyacheampong.com/wp-content/uploads/2024/02/PHOTO-2024-01-23-10-40-56.jpg"
+    ],
+    "regularPrice": 1250,
+    "salePrice": 1250,
+    "onSale": false,
+    "rating": 0,
+    "reviewCount": 0,
+    "stockQuantity": 10,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "wpId": 605,
+    "name": "JIJI",
+    "slug": "jiji",
+    "category": "Ladies",
+    "imageUrls": [
+      "https://styledbyacheampong.com/wp-content/uploads/2024/02/PHOTO-2024-01-23-10-40-54.jpg"
+    ],
+    "regularPrice": 950,
+    "salePrice": 800,
+    "onSale": true,
+    "rating": 5,
+    "reviewCount": 1,
+    "stockQuantity": 10,
+    "status": "published",
+    "featured": true
+  }
+]
