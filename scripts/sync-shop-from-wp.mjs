@@ -130,53 +130,69 @@ async function candidateIps(hostname = WP_HOST) {
 
 async function fetchJson(url) {
   const errors = [];
+  const urls = [
+    url,
+    url.replace(`://${WP_HOST}`, `://www.${WP_HOST}`),
+  ].filter((value, index, list) => list.indexOf(value) === index);
 
-  try {
-    const response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(45_000),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  } catch (err) {
-    errors.push(`fetch: ${err.message}`);
+  for (const candidateUrl of urls) {
+    try {
+      const response = await fetch(candidateUrl, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(45_000),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    } catch (err) {
+      errors.push(`fetch (${candidateUrl}): ${err.message}`);
+    }
   }
 
-  for (const ip of await candidateIps(new URL(url).hostname)) {
-    try {
-      const body = await httpsGet(url, {
-        ip,
-        accept: "application/json",
-      });
-      return JSON.parse(body.toString("utf8"));
-    } catch (err) {
-      errors.push(`https via ${ip}: ${err.message}`);
+  for (const candidateUrl of urls) {
+    for (const ip of await candidateIps(new URL(candidateUrl).hostname)) {
+      try {
+        const body = await httpsGet(candidateUrl, {
+          ip,
+          accept: "application/json",
+        });
+        return JSON.parse(body.toString("utf8"));
+      } catch (err) {
+        errors.push(`https via ${ip} (${candidateUrl}): ${err.message}`);
+      }
     }
   }
 
   throw new Error(
     `Could not reach ${WP_HOST}.\n${errors.map((e) => `  - ${e}`).join("\n")}\n` +
-      "Check your internet connection, then retry. Existing catalog was left unchanged."
+      "Your network may not be resolving styledbyachempong.com. Try switching DNS to 1.1.1.1 or 8.8.8.8, then rerun.\n" +
+      "Existing catalog was left unchanged."
   );
 }
 
 async function downloadBuffer(url) {
   const errors = [];
-  const hostname = new URL(url).hostname;
+  const urls = [
+    url,
+    url.replace(`://${WP_HOST}`, `://www.${WP_HOST}`),
+  ].filter((value, index, list) => list.indexOf(value) === index);
 
-  try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return Buffer.from(await response.arrayBuffer());
-  } catch (err) {
-    errors.push(`fetch: ${err.message}`);
+  for (const candidateUrl of urls) {
+    try {
+      const response = await fetch(candidateUrl, { signal: AbortSignal.timeout(60_000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return Buffer.from(await response.arrayBuffer());
+    } catch (err) {
+      errors.push(`fetch (${candidateUrl}): ${err.message}`);
+    }
   }
 
-  for (const ip of await candidateIps(hostname)) {
-    try {
-      return await httpsGet(url, { ip, timeoutMs: 60_000 });
-    } catch (err) {
-      errors.push(`https via ${ip}: ${err.message}`);
+  for (const candidateUrl of urls) {
+    for (const ip of await candidateIps(new URL(candidateUrl).hostname)) {
+      try {
+        return await httpsGet(candidateUrl, { ip, timeoutMs: 60_000 });
+      } catch (err) {
+        errors.push(`https via ${ip} (${candidateUrl}): ${err.message}`);
+      }
     }
   }
 
